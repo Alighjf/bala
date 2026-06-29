@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: sans-serif; background: #121212; color: white; padding: 20px; }
+        .card { background: #1e1e1e; padding: 15px; margin: 10px 0; border-radius: 10px; display: flex; justify-content: space-between; }
+        .price { color: #00ff88; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>Crypto Live Panel</h2>
+    <div class="card">
+        <span>Bitcoin (BTC)</span>
+        <span class="price" id="btc-price">Loading...</span>
+    </div>
+    <div class="card">
+        <span>Ethereum (ETH)</span>
+        <span class="price" id="eth-price">Loading...</span>
+    </div>
+
+    <script>
+        async function getPrices() {
+            const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd');
+            const data = await res.json();
+            document.getElementById('btc-price').innerText = '$' + data.bitcoin.usd.toLocaleString();
+            document.getElementById('eth-price').innerText = '$' + data.ethereum.usd.toLocaleString();
+        }
+        getPrices();
+        setInterval(getPrices, 10000); // هر ۱۰ ثانیه آپدیت می‌شود
+    </script>
+</body>
+</html>
